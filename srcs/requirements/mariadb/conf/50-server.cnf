@@ -2,5 +2,8 @@
 user = mysql
 datadir = /var/lib/mysql
 
+# Path to create the socket (file used for local connections)
+socket = /run/mysqld/mysqld.sock
+
 # Allow connections from other containers (all the network)
 bind-address = 0.0.0.0 
