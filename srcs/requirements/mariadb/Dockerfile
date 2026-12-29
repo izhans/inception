@@ -3,6 +3,9 @@ FROM debian:bookworm
 # Install mariadb
 RUN apt-get update && apt-get install -y mariadb-server mariadb-client
 
+# Install envsubst (for expanding $ variables in files)
+RUN apt-get update && apt-get install gettext-base
+
 # Remove the db initialized by default during package installation
 RUN rm -rf /var/lib/mysql/*
 

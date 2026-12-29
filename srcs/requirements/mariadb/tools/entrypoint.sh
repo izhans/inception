@@ -3,8 +3,13 @@
 # If a cmd fails, the script ends
 set -e
 
-DATADIR="/var/lib/mysql"
-SOCKET="/run/mysqld/mysqld.sock"
+DATADIR="${DB_DATADIR}"
+SOCKET="${DB_SOCKET}"
+SERVER_CONF_FILE=/etc/mysql/mariadb.conf.d/50-server.cnf
+
+# Expand infile variables
+envsubst '${DB_DATADIR} ${DB_SOCKET} ${DB_PORT}' < "$SERVER_CONF_FILE" > "$SERVER_CONF_FILE".tmp
+mv "$SERVER_CONF_FILE".tmp "$SERVER_CONF_FILE"
 
 # Check if mariadb is initialized
 if [ -d "$DATADIR/mysql" ]; then
@@ -27,8 +32,8 @@ else
 	mariadb --user=root --socket="$SOCKET" << EOF
 		CREATE DATABASE IF NOT EXISTS wordpress;
 		
-		CREATE USER IF NOT EXISTS 'wp_user'@'%' IDENTIFIED BY 'TODO password123';
-		GRANT ALL PRIVILEGES ON wordpress.* TO 'wp_user'@'%';
+		CREATE USER IF NOT EXISTS '${WP_DB_USER}'@'%' IDENTIFIED BY '${WP_DB_PASSWORD}';
+		GRANT ALL PRIVILEGES ON wordpress.* TO '${WP_DB_USER}'@'%';
 
 EOF
 	

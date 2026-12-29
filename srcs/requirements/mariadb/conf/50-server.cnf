@@ -1,9 +1,12 @@
 [mysqld]
 user = mysql
-datadir = /var/lib/mysql
+datadir = ${DB_DATADIR}
 
 # Path to create the socket (file used for local connections)
-socket = /run/mysqld/mysqld.sock
+socket = ${DB_SOCKET}
+
+# mariadb port
+port = ${DB_PORT}
 
 # Allow connections from other containers (all the network)
 bind-address = 0.0.0.0 
