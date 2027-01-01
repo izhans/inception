@@ -4,13 +4,14 @@ FROM debian:bookworm
 RUN apt-get update && apt-get install -y mariadb-server mariadb-client
 
 # Install envsubst (for expanding $ variables in files)
-RUN apt-get update && apt-get install gettext-base
+RUN apt-get install gettext-base
 
 # Remove the db initialized by default during package installation
 RUN rm -rf /var/lib/mysql/*
 
-# Create mysqld dir & give permissions to user mysql
-RUN mkdir -p /run/mysqld && chown -R mysql:mysql /run/mysqld /var/lib/mysql
+# Create mysqld dir & change owner to user mysql
+RUN mkdir -p /run/mysqld && \
+	chown -R mysql:mysql /run/mysqld /var/lib/mysql
 
 # Copy mariadb conf
 COPY conf/50-server.cnf /etc/mysql/mariadb.conf.d/50-server.cnf
